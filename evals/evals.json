@@ -1,0 +1,61 @@
+{
+  "skill_name": "skill-installer-authoring",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create an installer for a new OpenCode skill repository named acme-skills. It should install discovered top-level skill folders into project or user scope.",
+      "expected_output": "Adds install.sh that uses clone+symlink workflow with scope handling and updates README with matching examples/options.",
+      "files": [],
+      "expectations": [
+        "The implementation uses install.sh as the script name.",
+        "The installer supports --clone-dir, --force, --clean, --dry-run, and --no-prompt.",
+        "The installer links skill directories instead of copying files.",
+        "README examples reference install.sh and include clone+symlink update guidance."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Migrate this existing install script from copy mode to clone-and-symlink mode without changing user-visible scope options.",
+      "expected_output": "Replaces copy behavior with link behavior while preserving scope semantics and failure handling.",
+      "files": [],
+      "expectations": [
+        "Existing targets are treated as conflicts unless --force or --clean is set.",
+        "The installer validates existing clone path as a git repository.",
+        "The installer prints update guidance using git -C <clone-dir> pull."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Add a --clean option that removes current installation files and backups before relinking.",
+      "expected_output": "Installer supports explicit clean reinstall semantics and documents them.",
+      "files": [],
+      "expectations": [
+        "--clean removes both installed targets and backup directories.",
+        "--clean works in dry-run mode without writing changes.",
+        "README explains the difference between --clean and --force."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Normalize installer naming in this repo. We currently have install_skill.sh and docs still reference it.",
+      "expected_output": "Renames installer to install.sh and updates references/tests accordingly.",
+      "files": [],
+      "expectations": [
+        "Legacy installer filename references are removed from docs and tests.",
+        "The new script path is install.sh.",
+        "Validation commands run against install.sh and updated tests."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Create installer regression tests for this repository's install.sh behavior.",
+      "expected_output": "Adds tests/install.test.sh and tests/run.sh with deterministic temp-dir based assertions.",
+      "files": [],
+      "expectations": [
+        "Tests include symlink success, conflict failure, --force, --clean, and --dry-run cases.",
+        "Tests are self-contained and do not mutate user config directories.",
+        "The final report includes test command output or pass summary."
+      ]
+    }
+  ]
+}
